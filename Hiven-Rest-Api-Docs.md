@@ -7,10 +7,10 @@ Taken from [here](https://github.com/FrostbyteSpace/easyhiven.js/blob/main/TODO.
 
 # Basics
 
-Endpoint: https://api.hiven.io/v1
+Endpoint: https://api.hiven.io/v1  
+These endpoints are not tested yet. I will start testing them and getting their return values soon.
 
-# Headers
-
+## Headers
 The authorization header is set to your token
 
 Example:
@@ -25,7 +25,7 @@ Example:
 }
 ```
 
-Note: If the authentication token is a bot token, prefix it with `Bot ` like this token:  
+**Note**: If the authentication token is a bot token, prefix it with `Bot ` like this token:  
 `Bot BOT_TOKEN`
 
 # TODO
@@ -69,37 +69,89 @@ Body:
 - name: string
 - icon: base64
 
-### POST /houses/:id/entities
-adds an entity (only category so far) 
+### Add An Entity (Only Category)
+Endpoint: `/houses/:id/entities`  
+Method: `POST`  
+
+Body:
+```json
+{
+  "name": "string",
+  "type": int
+}
+```
+Int codes for `type`:
+1 - Category
+
+
 - name: string
 - type: int 
     - 1: Category
-### DELETE /houses/:id/entities/:id 
-deletes a category, has to be empty
 
-### POST /houses/:id/invites 
-creates an invite 
+
+### Delete A Category
+Endpoint: `/houses/:id/entities/:id`  
+Method: `DELETE`  
+
+Body: `Body must be empty`
+
+### Create A House Invite
+Endpoint: `/houses/:id/invites`  
+Method: `POST`  
+
+Body:
+```json
+{
+  "max_uses": int,
+  "max_age": int
+}
+```
+`max_uses`: Set the number of times an invite can be used  
+`max_age`: Set the duration in milliseconds that the invite is valid for.  
+Set either as `null` to set them as infinite  
+ 
 - max_uses: int
 - max_age: int (most likely unix time but not sure)
-### GET /invites/:code 
-fetches an invite
-### POST /invites/:code 
-uses an invite
+
+### Fetch An Invite
+Endpoint: `/invites/:code`  
+Method: `GET`  
+
+### Use An Invite
+Endpoint: `/invites/:code`  
+Method: `POST`  
 
 ## Rooms
-### POST /houses/:id/rooms 
-creates a room 
+### Create A Room
+Endpoint: `/houses/:id/rooms`  
+Method: `POST`  
+
+Body:
+```json
+{
+  "name": "string",
+  "parent_entity_id": "string"
+}
+```
+
+
 - name: string
-- parent_entity_id?(category/house): string 
-### DELETE /houses/:id/rooms/:id 
-deletes a room
+- parent_entity_id?(category/house): string
+
+
+### Delete A Room
+Endpoint: `/houses/:id/rooms/:id`  
+Method: `DELETE`  
 
 ### POST /rooms/:id/typing 
 starts typing in a room
+
 ### POST /rooms/:id/call 
 start a call
+
 ### POST /rooms/:id/call/decline
 decline a call 
+
 ### PUT /rooms/:id/recipients/:id
 adds a user to a group DM
 

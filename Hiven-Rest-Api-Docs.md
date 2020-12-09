@@ -1,3 +1,6 @@
+**This is not an official REST API documentation for Hiven**
+
+
 # Rest API Docs
 
 Taken from [here](https://github.com/FrostbyteSpace/easyhiven.js/blob/main/TODO.md) and [here](https://github.com/hivenapp/hiven.js/tree/master/lib)
@@ -10,22 +13,62 @@ Endpoint: https://api.hiven.io/v1
 
 The authorization header is set to your token
 
+Example:
+```json
+{
+  "headers": {
+    "Authentication": "YourTokenHere"
+  },
+  "body": {
+    // JSON data to send
+  }
+}
+```
+
+Note: If the authentication token is a bot token, prefix it with `Bot ` like this token:  
+`Bot BOT_TOKEN`
+
 # TODO
 Add return format stuff (what does each endpoint return?)
 
 # API
 
 ## Houses
-### POST /houses 
-creates a house 
+
+### Create A House
+Endpoint: `/houses`  
+Method: `POST`  
+
+Body:
+```json
+{
+  "name": "string",
+  "icon": "string base64 encoded image"
+}
+```
 - name: string
 - icon: base64
-### DELETE /houses/:id 
-deletes a house
-### PATCH /houses/:id 
-edit a house
+
+
+### Delete a house
+Endpoint: `/houses/:id`  
+Method: `DELETE`  
+
+### Edit A House
+Endpoint: `/houses/:id`  
+Method: `PATCH`  
+
+Body:
+```json
+{
+  "name": "string",
+  "icon": "string base64 encoded image"
+}
+```
+
 - name: string
-- icon: base64 
+- icon: base64
+
 ### POST /houses/:id/entities
 adds an entity (only category so far) 
 - name: string

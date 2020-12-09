@@ -1,17 +1,14 @@
-**This is not an official REST API documentation for Hiven**
-
+**This is not an official REST API documentation for Hiven**  
 
 # Rest API Docs
+The unofficial Hiven Rest API documentation  
+I will start testing them and getting their return values soon
 
-Taken from [here](https://github.com/FrostbyteSpace/easyhiven.js/blob/main/TODO.md) and [here](https://github.com/hivenapp/hiven.js/tree/master/lib)
+## Basics
+Endpoint: `https://api.hiven.io/v1`  
 
-# Basics
-
-Endpoint: https://api.hiven.io/v1  
-These endpoints are not tested yet. I will start testing them and getting their return values soon.
-
-## Headers
-The authorization header is set to your token
+### Headers
+The `Authorization` header is set to your (or your bot's) token
 
 Example:
 ```json
@@ -20,7 +17,6 @@ Example:
     "Authentication": "YourTokenHere"
   },
   "body": {
-    // JSON data to send
   }
 }
 ```
@@ -28,12 +24,8 @@ Example:
 **Note**: If the authentication token is a bot token, prefix it with `Bot ` like this token:  
 `Bot BOT_TOKEN`
 
-# TODO
-Add return format stuff (what does each endpoint return?)
 
-# API
-
-## Houses
+# Houses
 
 ### Create A House
 Endpoint: `/houses`  
@@ -191,8 +183,50 @@ edits your account
 - header: base64?
 - location: string
 - website: string
-### GET /users/@me 
-gets your account
+
+### Get Your Account
+Endpoint: `/users/@me`  
+Method: `GET`  
+
+Returns:
+| value | type | description | possible values |
+| --- | --- | --- | --- |
+| `id` | `string` | Your user ID | |
+| `name` | `string` | Your Name (I think It's the display name) | |
+| `username` | `string` | Your handle (@) | |
+| `icon` | `string` | Your profile picture (I think its the image name) | |
+| `header` | `string` | Your profile banner | |
+| `user_flags` | `int` | User flags (Not sure what these are yet) | `0`- likely normal user |
+| `bot` | `bool` | If you're a bot | |
+| `location` | `string` | Your location (set on your profile) | |
+| `website` | `string` | Your website | |
+| `bio` | `string` | Your profile bio | |
+| `email` | `string` | Your email | |
+| `email_verified` | `bool` | Is your email verified | |
+| `mfa_enabled` | `bool` | Not sure what this is yet | |
+
+Example:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "180209587218018563",
+    "name": "Insberr",
+    "username": "insberr",
+    "icon": "c85c66ceaa5cef0a5828aca83982d2b891c7bffe.png",
+    "header": "0c9e5f01e82bff9dacefddc35b31827287fd5300.png",
+    "user_flags": 0,
+    "bot": false,
+    "location": "Washington State, USA",
+    "website": "https://insberr.github.io",
+    "bio": "Hi I’m Insberr. I am a programmer, game developer (sort of), youtuber, and a bored person who should find something to do.\nI mainly program using nodejs, and I’m learning V\n```js\nvar socials = {\n  Twitter: '@insberr',\n  GitHub: 'insberr' \n}\n```",
+    "email": "jonahmatteson@gmail.com",
+    "email_verified": true,
+    "mfa_enabled": false
+  }
+}
+```
+
 ### GET /streams/@me/mentions 
 gets your mentions
 ### GET /streams/@me/feed 
@@ -237,4 +271,5 @@ changes room settings
 
 
 # Resources Used
-[add resources used]
+- [FrostbyteSpace's API findings](https://github.com/FrostbyteSpace/easyhiven.js/blob/main/TODO.md)
+- The [hiven.js](https://github.com/hivenapp/hiven.js/tree/master/lib) JavaScript module

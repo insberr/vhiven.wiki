@@ -31,35 +31,59 @@ Example:
 Endpoint: `/houses`  
 Method: `POST`  
 
-Body:
+Send:
+| value | type | description |
+| --- | --- | --- |
+| `name` | `string` | Set the name of the house |
+| ?`icon` | `string` | Base64 encoded image |
+
+Example:
 ```json
 {
-  "name": "string",
-  "icon": "string base64 encoded image"
+  "name": "Insberr's House",
+  "icon": "aW1hZ2U="
 }
 ```
-- name: string
-- icon: base64
+
+Returns:
+| vlaue | type | description | possible values |
+| --- | --- | --- | --- |
+| `?` | `?` | ? | ? |
 
 
 ### Delete a house
 Endpoint: `/houses/:id`  
 Method: `DELETE`  
 
+Returns:
+| vlaue | type | description | possible values |
+| --- | --- | --- | --- |
+| `?` | `?` | ? | ? |
+
+
 ### Edit A House
 Endpoint: `/houses/:id`  
 Method: `PATCH`  
 
-Body:
+Send:
+| value | type | description |
+| --- | --- | --- |
+| ?`name` | `string` | Change the name of the house |
+| ?`icon` | `string` | Base64 encoded image |
+
+Example:
 ```json
 {
-  "name": "string",
-  "icon": "string base64 encoded image"
+  "name": "Insberr's Chat House",
+  "icon": "aW1hZ2U="
 }
 ```
 
-- name: string
-- icon: base64
+Returns:
+| vlaue | type | description | possible values |
+| --- | --- | --- | --- |
+| `?` | `?` | ? | ? |
+
 
 ### Add An Entity (Only Category)
 Endpoint: `/houses/:id/entities`  

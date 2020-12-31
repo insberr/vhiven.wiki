@@ -2,11 +2,10 @@
 
 
 # Hiven websocket protocol
-Based on [this](https://github.com/hivenapp/hiven.js/blob/master/lib/)
+Based on [this](https://github.com/hivenapp/hiven.js/blob/master/lib/) (and partly from testing)
 
 # Basics
-
-The websocket protocol uses json as its medium
+The websocket protocol uses json as its medium  
 The json is seperated into two parts:
 
 * The opcode

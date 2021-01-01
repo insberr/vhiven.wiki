@@ -91,7 +91,80 @@ see [here](https://github.com/hivenapp/hiven.js/blob/master/lib/Client.ts#L85)
 
 
 ### INIT_STATE
-TODO
+Example
+
+```json
+{
+  "user": {
+    "username": "insbott",
+    "user_flags": "0",
+    "name": "Insbott",
+    "id": "183474601890673254",
+    "bot": "true"
+  },
+  "settings": {},
+  "relationships": {},
+  "read_state": {
+    "186895456276575850": {
+      "message_id": "186929655125639008",
+      "mention_count": 0
+    },
+    "181245384788539050": {
+      "message_id": "192148133013092565",
+      "mention_count": 0
+    }
+  },
+  "private_rooms": [],
+  "presences": {
+    "183474601890673254": {
+      "username": "insbott",
+      "user_flags": "0",
+      "name": "Insbott",
+      "id": "183474601890673254",
+      "bot": "true",
+      "presence": "online"
+    }
+  },
+  "house_memberships": {
+    "182182074965291233": {
+      "user_id": "183474601890673254",
+      "roles": null,
+      "last_permission_update": null,
+      "joined_at": "2020-12-05T09:09:05.503Z",
+      "house_id": "182182074965291233"
+    },
+    "180337488663933943": {
+      "user_id": "183474601890673254",
+      "roles": null,
+      "last_permission_update": null,
+      "joined_at": "2020-12-04T17:34:27.095Z",
+      "house_id": "180337488663933943"
+    },
+    "180216474806252090": {
+      "user_id": "183474601890673254",
+      "roles": null,
+      "last_permission_update": null,
+      "joined_at": "2020-12-04T17:34:28.661Z",
+      "house_id": "180216474806252090"
+    },
+    "175036727902074248": {
+      "user_id": "183474601890673254",
+      "roles": null,
+      "last_permission_update": null,
+      "joined_at": "2020-12-19T16:05:42.010Z",
+      "house_id": "175036727902074248"
+    }
+  },
+  "house_ids": [
+    "175036727902074248",
+    "180216474806252090",
+    "180337488663933943",
+    "182182074965291233"
+  ]
+}
+```
+
+
 ### ROOM_CREATE
 TODO
 ### ROOM_UPDATE

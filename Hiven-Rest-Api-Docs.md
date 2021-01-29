@@ -77,14 +77,14 @@ Returns:
 | value     | type     | description |
 | --------- | -------- | ----------- |
 | `success` | `bool`   | `true` if the creation was successful, else `false` |
-|
+| |
 | **`data`** | `Object` | The data of the newly created house |
 | `data.id` | `string` | The house ID |
 | `data.name` | `string` | The house name |
 | `data.description` | `string` or `null` | The house description |
 | `data.owner_id` | `string` | The house owner's user ID |
 | `data.type` | `int` |  |
-|
+| |
 | **`data.rooms`** | `[]Object` | An array of rooms |
 | `data.rooms[#].id` | `string` | The room ID |
 | `data.rooms[#].house_id` | `string` | The house id in which the room is in |

@@ -4,19 +4,41 @@
 The unofficial Hiven Rest API documentation  
 I will start testing them and getting their return values soon
 
+<br>
+
+## Resources Used
+- [FrostbyteSpace's API findings](https://github.com/FrostbyteSpace/hiven.docs)
+- The [hiven.js](https://github.com/hivenapp/hiven.js/tree/master/lib) JavaScript module
+
+<br>
+<br>
+
 ## Basics
-Endpoint: `https://api.hiven.io/v1`  
+Endpoint: `https://api.hiven.io/v1/`  
 
 ### Headers
 The `Authorization` header is set to your (or your bot's) token
 
-Example:
+User Example:
 ```json
 {
   "headers": {
-    "Authentication": "YourTokenHere"
+    "Authorization": "YourTokenHere"
   },
   "body": {
+
+  }
+}
+```
+
+Bot Example:
+```json
+{
+  "headers": {
+    "Authorization": "Bot BotsTokenHere"
+  },
+  "body": {
+
   }
 }
 ```
@@ -24,18 +46,24 @@ Example:
 **Note**: If the authentication token is a bot token, prefix it with `Bot ` like this token:  
 `Bot BOT_TOKEN`
 
+<br>
+<br>
 
 # Houses
 
-### Create A House
+<br>
+
+## Create A House 
 Endpoint: `/houses`  
 Method: `POST`  
 
 Send:
-| value | type | description |
-| --- | --- | --- |
-| `name` | `string` | Set the name of the house |
-| ?`icon` | `string` | Base64 encoded image |
+| value   | type     | description               |
+| ------- | -------- | ------------------------- |
+| `name`  | `string` | Set the name of the house |
+| ?`icon` | `string` | Base64 encoded image      |
+
+<br>
 
 Example:
 ```json
@@ -46,30 +74,69 @@ Example:
 ```
 
 Returns:
-| vlaue | type | description | possible values |
-| --- | --- | --- | --- |
-| `?` | `?` | ? | ? |
+| value     | type     | description |
+| --------- | -------- | ----------- |
+| `success` | `bool`   | `true` if the creation was successful, else `false` |
+|
+| **`data`** | `Object` | The data of the newly created house |
+| `data.id` | `string` | The house ID |
+| `data.name` | `string` | The house name |
+| `data.description` | `string` or `null` | The house description |
+| `data.owner_id` | `string` | The house owner's user ID |
+| `data.type` | `int` |  |
+|
+| **`data.rooms`** | `[]Object` | An array of rooms |
+| `data.rooms[#].id` | `string` | The room ID |
+| `data.rooms[#].house_id` | `string` | The house id in which the room is in |
+| `data.rooms[#].name` | `string` | The name of the room |
+| `data.rooms[#].position` | `int` |  |
+| `data.rooms[#].type` | `int` | |
 
+<br>
 
-### Delete a house
+Return Example:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "207004960318026089",
+    "name": "Test",
+    "description": null,
+    "owner_id": "180209587218018563",
+    "rooms": [
+      {
+        "id": "207004960318026090",
+        "house_id": "207004960318026089",
+        "name": "General",
+        "position": 0,
+        "type": 0
+      }
+    ],
+    "type": 0
+  }
+}
+```
+
+<br>
+<br>
+
+## Delete a house
 Endpoint: `/houses/:id`  
 Method: `DELETE`  
 
-Returns:
-| vlaue | type | description | possible values |
-| --- | --- | --- | --- |
-| `?` | `?` | ? | ? |
+Returns: `no JSON body` (Returns no data)
 
+<br>
 
-### Edit A House
+## Edit A House
 Endpoint: `/houses/:id`  
 Method: `PATCH`  
 
 Send:
-| value | type | description |
-| --- | --- | --- |
+| value   | type     | description                  |
+| ------- | -------- | ---------------------------- |
 | ?`name` | `string` | Change the name of the house |
-| ?`icon` | `string` | Base64 encoded image |
+| ?`icon` | `string` | Base64 encoded image         |
 
 Example:
 ```json
@@ -80,9 +147,9 @@ Example:
 ```
 
 Returns:
-| vlaue | type | description | possible values |
-| --- | --- | --- | --- |
-| `?` | `?` | ? | ? |
+| value | type | description | possible values |
+| ----- | ---- | ----------- | --------------- |
+| `?`   | `?`  | ?           | ?               |
 
 
 ### Add An Entity (Only Category)
@@ -213,21 +280,21 @@ Endpoint: `/users/@me`
 Method: `GET`  
 
 Returns:
-| value | type | description | possible values |
-| --- | --- | --- | --- |
-| `id` | `string` | Your user ID | |
-| `name` | `string` | Your Name (I think It's the display name) | |
-| `username` | `string` | Your handle (@) | |
-| `icon` | `string` | Your profile picture (I think its the image name) | |
-| `header` | `string` | Your profile banner | |
-| `user_flags` | `int` | User flags (Not sure what these are yet) | `0`- likely normal user |
-| `bot` | `bool` | If you're a bot | |
-| `location` | `string` | Your location (set on your profile) | |
-| `website` | `string` | Your website | |
-| `bio` | `string` | Your profile bio | |
-| `email` | `string` | Your email | |
-| `email_verified` | `bool` | Is your email verified | |
-| `mfa_enabled` | `bool` | Not sure what this is yet | |
+| value            | type     | description                                       | possible values         |
+| ---------------- | -------- | ------------------------------------------------- | ----------------------- |
+| `id`             | `string` | Your user ID                                      |                         |
+| `name`           | `string` | Your Name (I think It's the display name)         |                         |
+| `username`       | `string` | Your handle (@)                                   |                         |
+| `icon`           | `string` | Your profile picture (I think its the image name) |                         |
+| `header`         | `string` | Your profile banner                               |                         |
+| `user_flags`     | `int`    | User flags (Not sure what these are yet)          | `0`- likely normal user |
+| `bot`            | `bool`   | If you're a bot                                   |                         |
+| `location`       | `string` | Your location (set on your profile)               |                         |
+| `website`        | `string` | Your website                                      |                         |
+| `bio`            | `string` | Your profile bio                                  |                         |
+| `email`          | `string` | Your email                                        |                         |
+| `email_verified` | `bool`   | Is your email verified                            |                         |
+| `mfa_enabled`    | `bool`   | Not sure what this is yet                         |                         |
 
 Example:
 ```json
@@ -290,10 +357,3 @@ changes room settings
     - 0: all
     - 1: mentions
     - 2: none
-
-
-
-
-# Resources Used
-- [FrostbyteSpace's API findings](https://github.com/FrostbyteSpace/easyhiven.js/blob/main/TODO.md)
-- The [hiven.js](https://github.com/hivenapp/hiven.js/tree/master/lib) JavaScript module

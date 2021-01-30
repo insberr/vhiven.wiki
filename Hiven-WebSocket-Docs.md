@@ -6,13 +6,13 @@ Based on [this](https://github.com/hivenapp/hiven.js/blob/master/lib/) (and part
 
 # Basics
 The websocket protocol uses json as its medium  
-The json is seperated into two parts:
+The json is separated into two parts:
 
 * The opcode
 * The data (optional)
 
 The json data looks like this
-```json
+```js
 { "op": 0, "d": { "arg1": "val1", "arg2": "val2" } }
 ```
 NOTE: There are multiple urls for sending data too, most of the time its `wss://swarm-dev.hiven.io/socket?encoding=json&compression=text_json` however for some it uses `wss://us-east1-rtc-staging.hiven.io` (most likely the second url is for voice stuff, idk)
@@ -29,20 +29,20 @@ Add descriptions and arguments to the events
 Login, sent after connection
 
 **User account**
-```json
+```js
 { "op": 2, "d": { "token": "USER_TOKEN" } }
 ```
 
 **Bot account**
-```json
+```js
 { "op": 2, "d": { "token": "Bot BOT_TOKEN" } }
 ```
 
 
 ### Opcode 3
-Heartbeat response. Send this in response to op 1
+Heartbeat. Send this every `hbt_int` ms, which was received after the connection through op 1
 
-```json
+```js
 { "op": 3 }
 ```
 
@@ -62,7 +62,7 @@ Connect/Disconnect from a voice?
 
 ### Opcode 7
 Request House Members, you can use this to request a chunk of house members
-```json
+```js
 {
   "op": 7,
   "d": {
@@ -79,10 +79,10 @@ Voice chat heartbeat???
 
 ## Server -> Client Events
 These events use a different format to the opcodes
-```json
+```js
 {
-	"seq": 12,
-	"op": 0,
+    "seq": 12,
+    "op": 0,
     "e": "event",
     "d": "data"
 }
@@ -93,7 +93,7 @@ see [here](https://github.com/hivenapp/hiven.js/blob/master/lib/Client.ts#L85)
 ### INIT_STATE
 Example
 
-```json
+```js
 {
   "user": {
     "username": "insbott",

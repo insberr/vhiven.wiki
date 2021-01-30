@@ -81,10 +81,10 @@ Voice chat heartbeat???
 These events use a different format to the opcodes
 ```json
 {
-	"seq": 12, // I have no clue what this number is for
+	"seq": 12,
 	"op": 0,
-    "e": "event", // Event 
-    "d": "data" // data
+    "e": "event",
+    "d": "data"
 }
 ```
 see [here](https://github.com/hivenapp/hiven.js/blob/master/lib/Client.ts#L85)
